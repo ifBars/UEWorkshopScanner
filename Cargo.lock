@@ -4512,7 +4512,7 @@ dependencies = [
 [[package]]
 name = "retoc"
 version = "0.1.5"
-source = "git+https://github.com/trumank/retoc.git?rev=d034ade1ae8117d4786eaf6b0418d4cf48474d7f#d034ade1ae8117d4786eaf6b0418d4cf48474d7f"
+source = "git+https://github.com/ifBars/retoc.git?rev=3e173948880a2f6a561f85b063683f9bb30cce54#3e173948880a2f6a561f85b063683f9bb30cce54"
 dependencies = [
  "aes",
  "anyhow",

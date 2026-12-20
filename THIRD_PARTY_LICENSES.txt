@@ -1711,9 +1711,9 @@ MIT License
 SPDX: MIT
 
 Used by:
+- retoc 0.1.5 (https://github.com/trumank/retoc)
 - jmap 0.1.1 (https://github.com/trumank/jmap)
 - repak 0.2.3 (https://github.com/trumank/repak)
-- retoc 0.1.5 (https://github.com/trumank/retoc)
 - ser-hex 0.1.0 (https://github.com/trumank/ser-hex)
 - pariter 0.5.1 (https://github.com/dpc/pariter)
 - windows-link 0.2.1 (https://github.com/microsoft/windows-rs)

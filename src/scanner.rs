@@ -9,7 +9,7 @@ use crate::{
 use anyhow::Result;
 use std::path::{Path, PathBuf};
 
-const RETOC_REVISION: &str = "d034ade1ae8117d4786eaf6b0418d4cf48474d7f";
+const RETOC_REVISION: &str = "3e173948880a2f6a561f85b063683f9bb30cce54";
 pub const REPORT_SCHEMA_VERSION: u32 = 2;
 /// Default per-file and decoded IoStore chunk limit.
 ///

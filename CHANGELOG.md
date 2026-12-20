@@ -7,6 +7,17 @@ and releases use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Parse UE 5.8 IoStore container headers. UE 5.8 shrank per-package shader map
+  hashes from 20 to 8 bytes without a format version bump, so retoc logged
+  `Failed to parse ContainerHeader ... Package metadata will be unavailable`
+  for Meccha Chameleon's base game and four of six tested mod.io maps. Scan
+  results were unaffected because the scanner reads chunks and paths from the
+  TOC. retoc is now built from the ifBars/retoc fork until an upstream fix
+  lands. The new pin also includes upstream retoc changes since `d034ade`,
+  including no longer panicking on a non-standard FName hash algorithm.
+
 ## [0.1.0-alpha.5] - 2026-07-30
 
 ### Fixed
