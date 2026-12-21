@@ -23,9 +23,19 @@ flowchart LR
 ## Container layer
 
 [retoc](https://github.com/trumank/retoc) is pinned to commit
-`d034ade1ae8117d4786eaf6b0418d4cf48474d7f`. It exposes virtual paths and
-decompressed IoStore chunks without launching Unreal Engine or extracting
-assets to disk.
+`3e173948880a2f6a561f85b063683f9bb30cce54` on the
+[ifBars/retoc](https://github.com/ifBars/retoc/tree/ue5.8-shader-hash) fork.
+It exposes virtual paths and decompressed IoStore chunks without launching
+Unreal Engine or extracting assets to disk.
+
+The fork adds one fix to upstream `master`. UE 5.8 changed the container
+header's per-package shader map hashes from 20-byte `FSHAHash` to 8-byte
+`FShaderHash` without bumping `EIoContainerHeaderVersion`. Upstream retoc reads
+them at the old size and rejects the whole header, logging
+`Package metadata will be unavailable`. The scanner reads chunks and paths from
+the TOC, so this never changed scan results, but the fork keeps UE 5.8
+containers parsing cleanly. Switch back to upstream once an equivalent fix
+lands ([trumank/retoc#72](https://github.com/trumank/retoc/issues/72)).
 
 retoc's upstream Oodle adapter can download a native decoder when one is
 missing. A security scanner should not silently fetch and load native code, so

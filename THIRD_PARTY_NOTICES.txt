@@ -1,5 +1,5 @@
 UEWorkshopScanner Third-Party Notices
-Last updated: July 30, 2026
+Last updated: December 19, 2026
 
 Epic Games Licensed Technology
 --------------------------------
@@ -21,6 +21,9 @@ retoc
 UEWorkshopScanner uses retoc, Copyright (c) 2023 Truman K.
 retoc is distributed under the MIT License:
 https://github.com/trumank/retoc
+UEWorkshopScanner builds retoc from a fork with a UE 5.8 container header fix,
+distributed under the same license:
+https://github.com/ifBars/retoc
 
 repak
 -----
