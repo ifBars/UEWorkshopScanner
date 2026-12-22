@@ -264,4 +264,49 @@ mod tests {
         );
         fs::remove_dir_all(root).unwrap();
     }
+
+    #[test]
+    fn oversized_loose_files_are_counted_and_make_the_scan_incomplete() {
+        let root = temp_dir();
+        fs::write(root.join("large.txt"), b"more than eight bytes").unwrap();
+
+        let target = inspect_input(&root, 8).unwrap();
+
+        assert_eq!(target.counts.files_seen, 1);
+        assert_eq!(target.counts.files_scanned, 0);
+        assert_eq!(target.counts.files_skipped, 1);
+        assert!(target.loose_artifacts.is_empty());
+        assert!(target.reasons.iter().any(|reason| {
+            reason.reason_id == "file-skipped-for-size"
+                && reason.location.as_deref() == Some("large.txt")
+        }));
+        assert!(
+            target
+                .reasons
+                .iter()
+                .any(|reason| reason.reason_id == "no-iostore-entrypoint")
+        );
+
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn direct_input_rejects_non_utoc_files() {
+        let root = temp_dir();
+        let path = root.join("map.pak");
+        fs::write(&path, b"inert fixture").unwrap();
+
+        let error = match inspect_input(&path, 1024) {
+            Ok(_) => panic!("non-.utoc file input should be rejected"),
+            Err(error) => error,
+        };
+
+        assert!(
+            error
+                .to_string()
+                .contains("file input must be a .utoc IoStore entry point")
+        );
+        fs::remove_file(path).unwrap();
+        fs::remove_dir(root).unwrap();
+    }
 }

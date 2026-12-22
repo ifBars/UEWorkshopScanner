@@ -175,3 +175,53 @@ pub struct ScanCounts {
     pub files_scanned: usize,
     pub files_skipped: usize,
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn finding_ids_are_stable_per_rule_and_location() {
+        let first = Finding::new(
+            "UWS108",
+            "fixture",
+            "test",
+            "critical",
+            true,
+            "Maps/Dropper.uasset".to_owned(),
+            vec![MarkerEvidence::metadata("downloader", "first")],
+        );
+        let same_target = Finding::new(
+            "UWS108",
+            "different title does not affect the stable identity",
+            "other",
+            "high",
+            false,
+            "Maps/Dropper.uasset".to_owned(),
+            vec![MarkerEvidence::metadata("downloader", "second")],
+        );
+        let different_target = Finding::new(
+            "UWS108",
+            "fixture",
+            "test",
+            "critical",
+            true,
+            "Maps/Other.uasset".to_owned(),
+            Vec::new(),
+        );
+
+        assert_eq!(first.id, same_target.id);
+        assert_ne!(first.id, different_target.id);
+        assert!(first.id.starts_with("uws108-"));
+    }
+
+    #[test]
+    fn metadata_evidence_omits_a_byte_offset_in_json() {
+        let evidence = MarkerEvidence::metadata("dangerous-extension", ".ps1 file extension");
+        let value = serde_json::to_value(evidence).unwrap();
+
+        assert_eq!(value["marker"], "dangerous-extension");
+        assert_eq!(value["encoding"], "metadata");
+        assert!(value.get("byte_offset").is_none());
+    }
+}
