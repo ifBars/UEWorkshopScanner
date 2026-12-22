@@ -50,6 +50,25 @@ fn lists_the_meccha_game_profile() {
 }
 
 #[test]
+fn unknown_game_profile_fails_closed_with_a_discoverable_error() {
+    let output = run(&["fixture", "--game", "unknown-game"]);
+    let stderr = String::from_utf8_lossy(&output.stderr);
+
+    assert_eq!(output.status.code(), Some(4));
+    assert!(stderr.contains("unknown game profile: unknown-game"));
+    assert!(stderr.contains("use --list-games"));
+}
+
+#[test]
+fn invalid_output_format_fails_closed_before_scanning() {
+    let output = run(&["fixture", "--format", "yaml"]);
+    let stderr = String::from_utf8_lossy(&output.stderr);
+
+    assert_eq!(output.status.code(), Some(4));
+    assert!(stderr.contains("unknown output format: yaml; expected json or summary"));
+}
+
+#[test]
 fn writes_a_versioned_profile_aware_report_to_a_file() {
     let fixture = std::env::temp_dir().join(format!("uews-cli-fixture-{}", std::process::id()));
     let report = fixture.join("report.json");
