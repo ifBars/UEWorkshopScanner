@@ -73,8 +73,8 @@ UEWorkshopScanner does not run maps, scripts, or executables. It does not start
 Unreal Engine or `UnrealPak.exe`, and it does not replace antivirus software.
 
 It currently reads UE5 IoStore content (`.utoc` with `.ucas`) and loose files
-beside it. It cannot fully inspect legacy `.pak` files or encrypted content
-without an authorized key.
+beside it. It does not support legacy `.pak` files, and it cannot read encrypted
+content.
 
 ## Command line
 
@@ -127,6 +127,14 @@ and its SHA-256 digest when you scan compressed content:
   --oodle-sha256 "<sha256>" `
   --game meccha-chameleon `
   --summary
+```
+
+If a dependency change affects the license texts, regenerate
+`THIRD_PARTY_LICENSES.txt`:
+
+```powershell
+cargo install --locked --features cli cargo-about
+.\scripts\generate-third-party-licenses.ps1
 ```
 
 New blocking rules need inert positive and benign negative tests, plus a
